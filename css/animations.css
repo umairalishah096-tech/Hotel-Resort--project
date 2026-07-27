@@ -1,0 +1,743 @@
+/* ============================================================
+   ELYSIAN GRAND RESORT & SPA — Animations Stylesheet
+   animations.css  |  v2.0
+   ============================================================
+   All durations: 250ms – 500ms (per spec)
+   Easing: custom cubic-bezier curves for premium feel
+   ============================================================
+   Contents:
+    1.  Keyframe Library
+    2.  Preloader Animations
+    3.  Hero Entrance Stagger
+    4.  AOS — Animate On Scroll
+    5.  Hover Effects
+    6.  Button & Ripple
+    7.  Counter
+    8.  Navbar
+    9.  Gallery
+   10.  Testimonials Slider
+   11.  Accordion
+   12.  Modal
+   13.  Utility Classes
+   14.  Performance Hints
+   ============================================================ */
+
+/* ============================================================
+   1. KEYFRAME LIBRARY
+   ============================================================ */
+
+/* ── Fade ─────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-28px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(36px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(-36px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+/* ── Zoom ─────────────────────────────────────────── */
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+@keyframes zoomOut {
+  from { opacity: 1; transform: scale(1);    }
+  to   { opacity: 0; transform: scale(0.88); }
+}
+@keyframes zoomInUp {
+  from { opacity: 0; transform: scale(0.92) translateY(28px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+/* ── Slide ────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-50px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-50px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+/* ── Scale / Pop ──────────────────────────────────── */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.65); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.70); }
+  72%  { transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Pulse ────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+@keyframes pulseSoft {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(11,110,104,0.40); }
+  60%       { box-shadow: 0 0 0 12px rgba(11,110,104,0);   }
+}
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(201,168,76,0.45); }
+  60%       { box-shadow: 0 0 0 14px rgba(201,168,76,0);   }
+}
+@keyframes pulseRing {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(11,110,104,0.55); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 16px rgba(11,110,104,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(11,110,104,0);   }
+}
+
+/* ── Rotation ─────────────────────────────────────── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes rotateIn {
+  from { opacity: 0; transform: rotate(-12deg) scale(0.85); }
+  to   { opacity: 1; transform: rotate(0deg)   scale(1);    }
+}
+
+/* ── Bounce / Float ───────────────────────────────── */
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
+  40%, 43%                 { transform: translateY(-18px); }
+  70%                      { transform: translateY(-9px); }
+  90%                      { transform: translateY(-3px); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes floatShape {
+  0%, 100% { transform: translateY(0)    rotate(0deg); }
+  33%       { transform: translateY(-18px) rotate(4deg); }
+  66%       { transform: translateY(8px)  rotate(-3deg); }
+}
+
+/* ── Shake ────────────────────────────────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  18%       { transform: translateX(-6px); }
+  36%       { transform: translateX(6px); }
+  54%       { transform: translateX(-4px); }
+  72%       { transform: translateX(4px); }
+}
+
+/* ── Gradient Shift ───────────────────────────────── */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes gradientBorderPulse {
+  0%, 100% { opacity: 0.7; }
+  50%       { opacity: 1.0; }
+}
+
+/* ── Shimmer ──────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+/* ── Typing cursor ────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Count Up ─────────────────────────────────────── */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Ripple ───────────────────────────────────────── */
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ── Hero zoom ────────────────────────────────────── */
+@keyframes heroZoom {
+  from { transform: scale(1.00); }
+  to   { transform: scale(1.08); }
+}
+
+/* ── Scroll arrow ─────────────────────────────────── */
+@keyframes arrowDown {
+  0%   { opacity: 0; transform: translateX(-50%) rotate(45deg) translate(-4px,-4px); }
+  50%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) rotate(45deg) translate(6px,6px);   }
+}
+@keyframes floatArrow {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(9px); }
+}
+
+/* ── Preloader ────────────────────────────────────── */
+@keyframes preloaderPulse {
+  0%, 100% { transform: scale(1);    opacity: 1;    }
+  50%       { transform: scale(1.14); opacity: 0.72; }
+}
+@keyframes preloaderLoad {
+  0%   { width: 0%; }
+  30%  { width: 38%; }
+  60%  { width: 70%; }
+  85%  { width: 88%; }
+  100% { width: 100%; }
+}
+
+/* ── Progress Fill ────────────────────────────────── */
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* ── Slide Modal Up ───────────────────────────────── */
+/* (re-exported for clarity) */
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ── Glow Pulse (gold accent) ─────────────────────── */
+@keyframes glowGold {
+  0%, 100% { filter: drop-shadow(0 0 6px  rgba(201,168,76,0.35)); }
+  50%       { filter: drop-shadow(0 0 18px rgba(201,168,76,0.65)); }
+}
+
+/* ============================================================
+   2. PRELOADER ANIMATIONS
+   ============================================================ */
+.preloader-icon { animation: preloaderPulse 1.6s ease infinite; }
+.preloader-fill { animation: preloaderLoad 2.2s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+/* ============================================================
+   3. HERO ENTRANCE STAGGER
+      Staggered fade-in for hero elements on page load.
+      Uses animation-fill-mode: both so elements start invisible.
+   ============================================================ */
+.hero-badge {
+  animation: fadeInDown 0.45s cubic-bezier(0.22,1,0.36,1) 0.30s both;
+}
+.hero-title {
+  animation: fadeInUp 0.50s cubic-bezier(0.22,1,0.36,1) 0.48s both;
+}
+.hero-subtitle {
+  animation: fadeInUp 0.50s cubic-bezier(0.22,1,0.36,1) 0.62s both;
+}
+.hero-cta {
+  animation: fadeInUp 0.50s cubic-bezier(0.22,1,0.36,1) 0.76s both;
+}
+.hero-stats {
+  animation: fadeInUp 0.50s cubic-bezier(0.22,1,0.36,1) 0.90s both;
+}
+.scroll-indicator {
+  animation: fadeIn 0.50s ease 1.30s both, floatArrow 2.6s ease-in-out 1.8s infinite;
+}
+
+/* ── Logo icon glow ── */
+.preloader-icon {
+  animation: preloaderPulse 1.6s ease infinite, glowGold 2s ease infinite;
+}
+
+/* ============================================================
+   4. AOS — ANIMATE ON SCROLL
+      Base hidden state + animated state.
+      JS (IntersectionObserver or AOS lib) adds .aos-animate.
+   ============================================================ */
+
+/* ── Hidden states (before viewport entry) ── */
+[data-aos] {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 480ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Duration overrides */
+[data-aos][data-aos-duration="400"]  { transition-duration: 400ms; }
+[data-aos][data-aos-duration="500"]  { transition-duration: 500ms; }
+[data-aos][data-aos-duration="600"]  { transition-duration: 500ms; } /* cap at 500 */
+[data-aos][data-aos-duration="700"]  { transition-duration: 500ms; }
+[data-aos][data-aos-duration="800"]  { transition-duration: 500ms; }
+[data-aos][data-aos-duration="900"]  { transition-duration: 500ms; }
+[data-aos][data-aos-duration="1000"] { transition-duration: 500ms; }
+
+/* Delay tokens */
+[data-aos][data-aos-delay="50"]  { transition-delay:  50ms; }
+[data-aos][data-aos-delay="100"] { transition-delay: 100ms; }
+[data-aos][data-aos-delay="150"] { transition-delay: 150ms; }
+[data-aos][data-aos-delay="200"] { transition-delay: 200ms; }
+[data-aos][data-aos-delay="250"] { transition-delay: 250ms; }
+[data-aos][data-aos-delay="300"] { transition-delay: 300ms; }
+[data-aos][data-aos-delay="350"] { transition-delay: 350ms; }
+[data-aos][data-aos-delay="400"] { transition-delay: 400ms; }
+[data-aos][data-aos-delay="450"] { transition-delay: 450ms; }
+[data-aos][data-aos-delay="500"] { transition-delay: 500ms; }
+
+/* ── Per-type transform before animate ── */
+[data-aos="fade-up"]    { transform: translateY(36px);  }
+[data-aos="fade-down"]  { transform: translateY(-36px); }
+[data-aos="fade-left"]  { transform: translateX(36px);  }
+[data-aos="fade-right"] { transform: translateX(-36px); }
+[data-aos="zoom-in"]    { transform: scale(0.88);       }
+[data-aos="zoom-in-up"] { transform: scale(0.92) translateY(24px); }
+[data-aos="flip-up"]    { transform: perspective(600px) rotateX(-22deg); }
+
+/* ── Animated state (added by JS) ── */
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: none;
+}
+/* AOS library compatibility */
+.aos-animate [data-aos] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   5. HOVER EFFECTS
+   ============================================================ */
+
+/* ── Card lift ── */
+.hover-lift {
+  transition:
+    transform 0.30s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.28s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 22px 52px rgba(0,0,0,0.13);
+}
+
+/* ── Image zoom ── */
+.hover-zoom { overflow: hidden; }
+.hover-zoom img {
+  transition: transform 0.50s cubic-bezier(0.22,1,0.36,1);
+  will-change: transform;
+}
+.hover-zoom:hover img { transform: scale(1.09); }
+
+/* ── Underline slide ── */
+.hover-underline { position: relative; }
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 100%; height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s ease;
+}
+.hover-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ── Icon spin ── */
+.hover-spin i { transition: transform 0.45s ease; }
+.hover-spin:hover i { transform: rotate(360deg); }
+
+/* ── Icon rotate ── */
+.hover-rotate i { transition: transform 0.30s ease; }
+.hover-rotate:hover i { transform: rotate(-12deg) scale(1.08); }
+
+/* ── Scale card ── */
+.hover-scale { transition: transform 0.25s ease; }
+.hover-scale:hover { transform: scale(1.03); }
+
+/* ── Glow on hover ── */
+.hover-glow { transition: box-shadow 0.30s ease, transform 0.30s ease; }
+.hover-glow:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px rgba(11,110,104,0.28);
+}
+.hover-glow-gold:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px rgba(201,168,76,0.30);
+}
+
+/* ── Feature icon bounce ── */
+.about-feature:hover .feature-icon,
+.contact-card:hover .contact-icon {
+  animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+/* ── Service card icon ── */
+.service-card:hover .service-icon-wrap {
+  animation: rotateIn 0.38s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+/* ── Why card top bar ── */
+.why-card::before {
+  transform-origin: left;
+}
+
+/* ── Nav logo glow on hover ── */
+.nav-logo .logo-icon { transition: transform 0.30s ease, filter 0.30s ease; }
+.nav-logo:hover .logo-icon { animation: glowGold 1.8s ease infinite; }
+
+/* ── Social links spin ── */
+.social-link i { transition: transform 0.28s ease; }
+.social-link:hover i { transform: scale(1.20); }
+
+/* ── Back to top pulse ── */
+.back-to-top.visible:not(:hover) { animation: pulseSoft 3s ease 2s infinite; }
+
+/* ============================================================
+   6. BUTTON & RIPPLE
+   ============================================================ */
+
+/* Ripple (JS-injected span) */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.30);
+  transform: scale(0);
+  animation: rippleAnim 0.50s linear;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Loading spinner state */
+.btn.loading {
+  pointer-events: none;
+  opacity: 0.78;
+}
+.btn.loading::after {
+  content: '';
+  width: 15px; height: 15px;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  flex-shrink: 0;
+  margin-left: 0.4em;
+}
+
+/* Pulse helpers */
+.btn-pulse      { animation: pulseSoft 2.8s ease infinite; }
+.btn-pulse-gold { animation: pulseGold 2.8s ease infinite; }
+
+/* Gradient animated */
+.btn-gradient-animated {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+/* ============================================================
+   7. COUNTER ANIMATION
+   ============================================================ */
+.counter {
+  display: inline-block;
+  animation: countUp 0.50s cubic-bezier(0.22,1,0.36,1) both;
+}
+.counter.counting { animation: none; }
+
+/* Stat card entrance */
+.stat-card.in-view .stat-number {
+  animation: countUp 0.45s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ============================================================
+   8. NAVBAR TRANSITIONS
+   ============================================================ */
+
+/* Navbar glass transition */
+.navbar {
+  transition:
+    height      0.40s cubic-bezier(0.22,1,0.36,1),
+    background  0.40s ease,
+    box-shadow  0.40s ease,
+    border-color 0.40s ease;
+}
+
+/* Logo sub fade on scroll */
+.logo-sub {
+  transition: opacity 0.30s ease, transform 0.30s ease;
+}
+
+/* Dropdown animate */
+.dropdown-menu {
+  transition:
+    opacity   0.20s cubic-bezier(0.4,0,0.2,1),
+    visibility 0.20s,
+    transform  0.26s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* Mobile menu slide */
+.nav-menu {
+  transition: right 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Active nav indicator */
+.nav-link::after {
+  transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* Hamburger bars */
+.bar { transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ============================================================
+   9. GALLERY ANIMATIONS
+   ============================================================ */
+.gallery-item {
+  transition: transform 0.30s ease, box-shadow 0.30s ease, opacity 0.32s ease;
+}
+.gallery-item img {
+  transition: transform 0.50s cubic-bezier(0.22,1,0.36,1);
+  will-change: transform;
+}
+.gallery-overlay {
+  transition: opacity 0.28s ease;
+}
+.gallery-item.hiding {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+.gallery-item.showing {
+  animation: zoomIn 0.38s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+/* Lightbox */
+.lightbox     { animation: fadeIn 0.20s ease; }
+.lightbox-content { animation: zoomIn 0.28s cubic-bezier(0.34,1.56,0.64,1); }
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next { transition: background 0.22s ease, transform 0.22s ease; }
+
+/* ============================================================
+   10. TESTIMONIALS SLIDER
+   ============================================================ */
+.testimonials-track {
+  transition: transform 0.50s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.testimonial-card {
+  transition:
+    background     0.28s ease,
+    transform      0.28s ease,
+    border-color   0.28s ease;
+}
+.slider-dot {
+  transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.slider-btn {
+  transition: background 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+/* ============================================================
+   11. ACCORDION
+   ============================================================ */
+.accordion-content {
+  transition: max-height 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.accordion-icon {
+  transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), color 0.22s ease;
+}
+.accordion-trigger {
+  transition: color 0.22s ease, background 0.22s ease;
+}
+.accordion-item {
+  transition: box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+/* ============================================================
+   12. MODAL
+   ============================================================ */
+.modal-overlay { animation: fadeIn 0.22s ease; }
+.modal-content { animation: modalSlideUp 0.32s cubic-bezier(0.34,1.56,0.64,1); }
+.modal-close   { transition: background 0.22s ease, transform 0.30s ease, color 0.22s ease; }
+
+/* ============================================================
+   13. UTILITY ANIMATION CLASSES
+   ============================================================ */
+
+/* ── Named helpers ── */
+.animate-fadeIn      { animation: fadeIn      0.38s ease both; }
+.animate-fadeInUp    { animation: fadeInUp    0.42s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-fadeInDown  { animation: fadeInDown  0.42s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-fadeInLeft  { animation: fadeInLeft  0.42s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-fadeInRight { animation: fadeInRight 0.42s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-zoomIn      { animation: zoomIn      0.38s cubic-bezier(0.34,1.56,0.64,1) both; }
+.animate-popIn       { animation: popIn       0.40s cubic-bezier(0.34,1.56,0.64,1) both; }
+.animate-slideUp     { animation: slideUp     0.42s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-scaleIn     { animation: scaleIn     0.38s cubic-bezier(0.34,1.56,0.64,1) both; }
+.animate-pulse       { animation: pulse       2.0s ease infinite; }
+.animate-float       { animation: float       4.0s ease-in-out infinite; }
+.animate-spin        { animation: spin        0.80s linear infinite; }
+.animate-spinSlow    { animation: spinSlow    8.0s linear infinite; }
+.animate-shake       { animation: shake       0.42s ease; }
+.animate-bounce      { animation: bounce      0.80s ease; }
+
+/* ── Duration modifiers ── */
+.anim-250  { animation-duration: 250ms !important; }
+.anim-300  { animation-duration: 300ms !important; }
+.anim-350  { animation-duration: 350ms !important; }
+.anim-400  { animation-duration: 400ms !important; }
+.anim-450  { animation-duration: 450ms !important; }
+.anim-500  { animation-duration: 500ms !important; }
+
+/* ── Delay helpers ── */
+.delay-50  { animation-delay:  50ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-250 { animation-delay: 250ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ── Fill modes ── */
+.anim-fill-both     { animation-fill-mode: both; }
+.anim-fill-forward  { animation-fill-mode: forwards; }
+.anim-fill-backward { animation-fill-mode: backwards; }
+
+/* ── Iteration ── */
+.anim-infinite { animation-iteration-count: infinite; }
+.anim-once     { animation-iteration-count: 1; }
+
+/* ── Easing overrides ── */
+.ease-spring  { transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+.ease-out     { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important; }
+.ease-smooth  { transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important; }
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary)       0%,
+    var(--color-secondary)     50%,
+    var(--color-primary-light) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+}
+
+/* ── Stagger children ── */
+.stagger-children > *:nth-child(1)  { animation-delay:  0ms; }
+.stagger-children > *:nth-child(2)  { animation-delay: 70ms; }
+.stagger-children > *:nth-child(3)  { animation-delay: 140ms; }
+.stagger-children > *:nth-child(4)  { animation-delay: 210ms; }
+.stagger-children > *:nth-child(5)  { animation-delay: 280ms; }
+.stagger-children > *:nth-child(6)  { animation-delay: 350ms; }
+.stagger-children > *:nth-child(7)  { animation-delay: 420ms; }
+.stagger-children > *:nth-child(8)  { animation-delay: 490ms; }
+.stagger-children > *:nth-child(9)  { animation-delay: 500ms; }
+.stagger-children > *:nth-child(10) { animation-delay: 500ms; }
+
+/* ── Form validation shake ── */
+.field-input.error,
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+  animation: shake 0.38s ease;
+}
+
+/* ── About experience badge pop ── */
+.about-experience-badge {
+  animation: popIn 0.50s cubic-bezier(0.34,1.56,0.64,1) 0.40s both;
+}
+
+/* ── Section tag entrance ── */
+.section-tag {
+  animation: fadeInDown 0.42s cubic-bezier(0.22,1,0.36,1) 0.10s both;
+}
+
+/* ── Back to top ── */
+.back-to-top {
+  transition: opacity 0.28s ease, visibility 0.28s, transform 0.30s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ── Scroll progress ── */
+.scroll-progress { transition: width 80ms linear; }
+
+/* ── Page loaded class ── */
+.page-loaded .hero-content { animation-play-state: running; }
+
+/* ── CSS-only scroll-driven parallax (Chrome 115+) ── */
+@supports (animation-timeline: scroll()) {
+  .hero-img {
+    animation: heroZoom linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 60vh;
+  }
+}
+
+/* ============================================================
+   14. PERFORMANCE HINTS
+   ============================================================ */
+.hero-img,
+.hero-content,
+.hero-shapes .shape,
+.gallery-item img,
+.room-img-wrap img,
+.offer-img img,
+.about-img-main img,
+.about-img-secondary img,
+.testimonials-track,
+.back-to-top,
+.navbar,
+[data-aos] {
+  will-change: transform, opacity;
+}
+
+/* Reset after animation completes (JS adds this class) */
+.animation-done {
+  will-change: auto !important;
+}
+
+/* ============================================================
+   REDUCED MOTION — accessibility override
+   (duplicated here for single-file import convenience)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:       0.01ms !important;
+    animation-iteration-count: 1     !important;
+    transition-duration:      0.01ms !important;
+    scroll-behavior: auto           !important;
+  }
+  .hero-img   { animation: none; transform: none; }
+  [data-aos]  { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .preloader-icon { animation: none; }
+}

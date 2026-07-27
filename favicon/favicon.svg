@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Background circle -->
+  <circle cx="16" cy="16" r="16" fill="#0F172A"/>
+  <!-- Crown icon (Font Awesome crown shape, simplified) -->
+  <path d="M6 22h20l-2-10-5 5-3-7-3 7-5-5-2 10z" fill="#D4AF37"/>
+  <rect x="6" y="23" width="20" height="2.5" rx="1.25" fill="#D4AF37"/>
+  <!-- Crown dots -->
+  <circle cx="6"  cy="12" r="1.5" fill="#D4AF37"/>
+  <circle cx="16" cy="10" r="1.5" fill="#D4AF37"/>
+  <circle cx="26" cy="12" r="1.5" fill="#D4AF37"/>
+</svg>
